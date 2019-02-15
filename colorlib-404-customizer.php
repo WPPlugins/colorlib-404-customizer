@@ -1,15 +1,35 @@
 <?php
-/*
-  Plugin Name: Colorlib 404 Customizer
-  Plugin URI: https://colorlib.com/
-  Description: Colorlib 404 Customizer is a responsive 404 customizer WordPress plugin that comes with well designed 404 pages and lots of useful features including customization via Live Customizer.
-  Version: 1.0.2
-  Author: Colorlib
-  Author URI: https://colorlib.com/
-  License: GPL V3
-  Text Domain: colorlib-404-customizer
-  Domain Path: /languages
+/**
+* Plugin Name: Colorlib 404 Customizer
+* Plugin URI: https://colorlib.com/
+* Description: Colorlib 404 Customizer is a responsive 404 customizer WordPress plugin that comes with well designed 404 pages and lots of useful features including customization via Live Customizer.
+* Version: 1.0.3
+* Author: Colorlib
+* Author URI: https://colorlib.com/
+* Tested up to: 5.1
+* Requires: 4.6 or higher
+* License: GPLv3 or later
+* License URI: http://www.gnu.org/licenses/gpl-3.0.html
+* Requires PHP: 5.6
+* Text Domain: colorlib-404-customizer
+* Domain Path: /languages
+*
+* Copyright 2018-2019 Colorlib support@colorlib.com
+*
+* This program is free software; you can redistribute it and/or modify
+* it under the terms of the GNU General Public License, version 3, as
+* published by the Free Software Foundation.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program; if not, write to the Free Software
+* Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
+
 
 // Exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) {
@@ -46,7 +66,7 @@ function cnfp_add_settings_link( $actions, $plugin_file ) {
 	if ( $plugin == $plugin_file ) {
 
 		$settings  = array( 'settings' => '<a href="options-general.php?page=cnfp_settings">' . __( 'Settings', 'colorlib-404-customizer' ) . '</a>' );
-		$site_link = array( 'support' => '<a href="https://colorlib.com/wp/forums/" target="_blank">Support</a>' );
+		$site_link = array( 'support' => '<a href="https://colorlib.com/wp/forums/" target="_blank">' . __( 'Support', 'colorlib-404-customizer' ) . '</a>' );
 
 		$actions = array_merge( $settings, $actions );
 		$actions = array_merge( $site_link, $actions );
@@ -383,12 +403,10 @@ function cnfp_style_enqueue( $template_name ) {
 	//check if template and get the template arrays
 	if ( $template_name ) {
 		$encript_styles = $template_styles[ $template_name ];
-		//$encript_scripts = $template_scripts[ $template_name ];
 	}
 
 	if ( $template_name ) {
 		$google_fonts_style = $google_fonts_styles[ $template_name ];
-		//$encript_scripts = $template_scripts[ $template_name ];
 	}
 
 	//print wordpress default jquery
